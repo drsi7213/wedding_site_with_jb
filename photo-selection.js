@@ -2,7 +2,7 @@ const unlockForm = document.getElementById("photo-unlock");
 const passwordInput = document.getElementById("photo-password");
 const unlockStatus = document.getElementById("unlock-status");
 const encoder = new TextEncoder();
-const galleryVersion = "?v=20261206-2";
+const galleryVersion = "?v=20261206-3";
 
 async function readEncrypted(path, key, headerLength = 0) {
   const response = await fetch(path + galleryVersion);
@@ -59,6 +59,7 @@ function initializeGallery(photos, key) {
   let current = null;
   let previewUrl = null;
   let storageAvailable = true;
+  get("photo-instructions").textContent = `후보 ${photos.length}장을 크게 보고, 보정할 사진 ${limit}장을 골라요.`;
 
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
