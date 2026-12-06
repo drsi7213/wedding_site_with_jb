@@ -2,9 +2,10 @@ const unlockForm = document.getElementById("photo-unlock");
 const passwordInput = document.getElementById("photo-password");
 const unlockStatus = document.getElementById("unlock-status");
 const encoder = new TextEncoder();
+const galleryVersion = "?v=20261206-2";
 
 async function readEncrypted(path, key, headerLength = 0) {
-  const response = await fetch(path);
+  const response = await fetch(path + galleryVersion);
   if (!response.ok) throw new Error("Download failed");
   const bytes = new Uint8Array(await response.arrayBuffer());
   const iv = bytes.slice(headerLength, headerLength + 12);
@@ -17,7 +18,7 @@ unlockForm.addEventListener("submit", async (event) => {
   button.disabled = true;
   unlockStatus.textContent = "사진을 여는 중이에요.";
   try {
-    const response = await fetch("images/photo-selection/catalog.enc");
+    const response = await fetch("images/photo-selection/catalog.enc" + galleryVersion);
     if (!response.ok) throw new Error("Download failed");
     const catalog = new Uint8Array(await response.arrayBuffer());
     const password = await crypto.subtle.importKey("raw", encoder.encode(passwordInput.value), "PBKDF2", false, ["deriveKey"]);
