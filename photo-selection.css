@@ -1,0 +1,21 @@
+.selection-tools,.preview-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.selection-tools p{flex-basis:100%;margin:0;font-size:.85rem}
+#photo-unlock{max-width:510px;margin:24px auto;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;justify-content:flex-start}
+#photo-password{flex:1;min-width:110px;padding:7px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px}
+#photo-unlock [role="status"]:empty{display:none}
+#photo-unlock[hidden]{display:none}
+body[data-page="photo-selection.html"] nav{flex-wrap:wrap}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:14px}
+.photo-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.photo-card.is-selected{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.photo-card label{display:block;padding:8px 10px;font-size:.86rem;cursor:pointer}
+.photo-open{width:100%;display:block;padding:0;border:0;background:var(--slot);cursor:zoom-in}
+.photo-open img{width:100%;height:235px;display:block;object-fit:contain}
+.selection-tools button,.preview-bar button{font:inherit;font-size:.88rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:5px 10px;cursor:pointer}
+.selection-tools button:disabled,.preview-bar button:disabled{opacity:.5;cursor:default}
+#photo-preview{width:min(940px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:10px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px}
+#photo-preview::backdrop{background:#171216db}
+#preview-image{width:100%;height:min(70dvh,900px);display:block;object-fit:contain;margin:8px 0;background:var(--slot)}
+#preview-select[aria-pressed="true"]{background:var(--soft);border-color:var(--accent)}
+#selection-status:empty{display:none}
+@media(max-width:500px){.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo-open img{height:180px}.photo-card label{font-size:.75rem;padding:6px}}

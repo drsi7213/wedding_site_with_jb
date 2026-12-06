@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>웨딩 사진 셀렉 · 결혼준비작전</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="photo-selection.css"></head>
+<body data-page="photo-selection.html"><main class="wide">
+<header><h1>웨딩 사진 셀렉</h1></header>
+<form id="photo-unlock" class="selection-tools">
+<label for="photo-password">열람 비밀번호</label>
+<input id="photo-password" type="password" required>
+<button type="submit">사진 열기</button>
+<p id="unlock-status" role="status"></p>
+</form>
+<div id="photo-gallery" hidden>
+<p class="sub">사진을 눌러 크게 보고, 보정할 사진 20장을 골라요.</p>
+<section class="selection-tools" aria-label="사진 선택 도구">
+<strong id="selection-count" aria-live="polite">0 / 20장 선택</strong>
+<label><input id="selected-only" type="checkbox"> 선택한 사진만</label>
+<button id="export-selection" type="button" disabled>선택 목록 저장</button>
+<p class="sub">선택은 이 브라우저에 저장돼요. 목록에는 카메라와 원본 파일명이 들어가요.</p>
+</section>
+<p id="selection-status" role="status"></p>
+<div id="photo-grid" class="photo-grid"></div>
+<p id="empty-selection" hidden>아직 선택한 사진이 없어요.</p>
+<dialog id="photo-preview" aria-labelledby="preview-name">
+<div class="preview-bar"><strong id="preview-name"></strong><button id="close-preview" type="button" autofocus>닫기</button></div>
+<img id="preview-image" alt="">
+<div class="preview-bar">
+<button id="previous-photo" type="button">이전</button>
+<button id="preview-select" type="button" aria-pressed="false">선택</button>
+<button id="next-photo" type="button">다음</button>
+</div>
+</dialog>
+</div>
+</main><script src="app.js?v=20261206-photo"></script><script src="photo-selection.js"></script></body></html>
